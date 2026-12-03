@@ -112,7 +112,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
   </svg>
 </header>
 <nav><div class="scroll" id="nav">
-  <a href="#plan">每日行程</a><a href="#food">餐廳</a><a href="#shop">景點・逛街</a><a href="#yen">匯率換算</a><a href="#weather">天氣</a><a href="#money">記帳</a><a href="#lists">清單</a><a href="#info">實用資訊</a>
+  <a href="#plan">每日行程</a><a href="#food">餐廳</a><a href="#shop">景點・逛街</a><a href="#yen">匯率換算</a><a href="#weather">天氣</a><a href="#tax">退稅新制</a><a href="#money">記帳</a><a href="#lists">清單</a><a href="#info">實用資訊</a>
 </div></nav>
 
 <main class="wrap">
@@ -172,6 +172,83 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
   </div>
 </section>
 
+<section class="view" id="v-tax">
+  <h2>日本退稅新制（2026/11/1 起）</h2>
+  <div class="card" style="background:var(--deep);color:#fff">
+    <p style="margin:0;font-size:18px;font-weight:700">一句話：先付含稅價，出境時給海關確認，才把稅退給你。</p>
+    <p style="margin:8px 0 0;opacity:.9">以前是結帳時直接扣稅；現在是結帳時照付含稅價，回程在機場刷護照確認後才退。你們 12/18 入境，全程都適用新制。</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>新制跟以前哪裡不一樣</h3>
+      <table><thead><tr><th></th><th>以前</th><th>現在（新制）</th></tr></thead><tbody>
+      <tr><td><b>結帳</b></td><td>出示護照，直接付免稅價</td><td>出示護照，先付<b>含稅價</b></td></tr>
+      <tr><td><b>拿回稅金</b></td><td>結帳當下就省了</td><td>出境時海關確認後才退</td></tr>
+      <tr><td><b>藥妝食品</b></td><td>要裝特殊封袋</td><td>不用封袋，但<b>不能在日本拆開吃用</b></td></tr>
+      <tr><td><b>商品分類</b></td><td>一般品、消耗品分開算</td><td>不分類，合併計算</td></tr>
+      <tr><td><b>消耗品上限</b></td><td>¥500,000</td><td>取消上限</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>能不能退？三個門檻</h3>
+      <ul style="padding-left:20px;margin:6px 0">
+        <li><b>同一家店、同一天</b>，未稅金額合計 <b>¥5,000 以上</b>（有些購物中心的統一免稅櫃台，可以把同一天不同店家的金額合併）。</li>
+        <li>買的時候要帶<b>護照正本</b>。</li>
+        <li>購買後 <b>90 天內</b>完成出境時的海關確認（你們 12/22 就出境，沒問題）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card"><h3>買東西時怎麼做</h3>
+    <ol style="padding-left:22px;margin:6px 0">
+      <li>結帳時說「<b>免税でお願いします</b>」（麻煩辦免稅），給店員看護照。</li>
+      <li>先付含稅價。店員會幫你登錄購買紀錄，並問你<b>退款要退到哪裡</b>（信用卡、電子支付或店家指定的方式，各店不同），<b>當場問清楚</b>。</li>
+      <li>收據、免稅單據收好。<b>同一張收據的商品要全部帶上飛機</b>，少一件，整張收據都不能退。</li>
+      <li>藥妝、零食、伴手禮等消耗品<b>不要在日本拆開</b>。想在沖繩吃的，就不要辦免稅。</li>
+      <li>只能買自己帶得走的數量，不能另外寄回台灣。</li>
+    </ol>
+  </div>
+
+  <div class="card"><h3>12/22 那霸機場這樣做</h3>
+    <ol style="padding-left:22px;margin:6px 0">
+      <li><b>先別託運！</b>到國際線 <b>3F 出發大廳 10 號門</b>附近的海關 KIOSK，刷護照。</li>
+      <li><b>綠燈</b>：完成，直接去航空公司櫃台託運。<b>紅燈</b>：帶著所有免稅商品到 <b>9 號門旁的海關櫃台</b>人工查驗，查完再託運。</li>
+      <li>也可以在安檢前的出境大廳 Wi-Fi 範圍內，用 <b>Visit Japan Web</b> 線上辦（那霸機場有開放）。</li>
+      <li>過安檢、出境後，如果店家的退款方式是領現金，到 <b>2F 管制區 42 號登機門旁</b>的自動退稅機領（約 06:00–21:30，扣約 1.1% 手續費）。退到信用卡或電子支付的，就等款項入帳。</li>
+    </ol>
+    <div class="warn">06:00 退房、08:30 起飛，時間不寬裕。託運前一定要先刷 KIOSK；如果被判紅燈，人工查驗可能要排隊。手續沒辦完就登機，或因此趕不上飛機，航空公司和海關都不會補償。</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>大概能退多少？</h3>
+      <label for="taxin">含稅總價（日幣）</label>
+      <input id="taxin" type="number" inputmode="decimal" placeholder="例：16500">
+      <label for="taxk" style="margin-top:10px">商品類型</label>
+      <select id="taxk"><option value="10">一般商品（稅率 10%）</option><option value="8">食品、飲料（稅率 8%）</option></select>
+      <div style="margin-top:12px" class="big" id="taxout">¥0</div>
+      <p class="meta" id="taxmeta">輸入金額看看</p>
+    </div>
+    <div class="card"><h3>這次行程的退稅地點</h3>
+      <ul style="padding-left:20px;margin:6px 0">
+        <li><b>AEON 來客夢（12/19）</b>：紅標店家在店內辦；綠標區（超市、化妝品）先結帳，再帶收據＋商品＋護照到 1F 櫃台。</li>
+        <li><b>iias 豐崎（12/20）</b>：帶護照和當天收據到 2F 退稅櫃台統一辦（Bic Camera、AEON 有自己的櫃台）。</li>
+        <li><b>PARCO CITY（12/21）</b>：1F 綠區 GLOBAL TAX FREE 統一免稅櫃台，<b>17:00 前</b>去辦。</li>
+        <li><b>唐吉訶德、Bic Camera、DFS</b>：店內有免稅櫃台，結帳時跟店員說。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card"><h3>退稅失敗的常見原因</h3>
+    <ul style="padding-left:20px;margin:6px 0">
+      <li>同一張收據的東西沒全部帶到機場（例如已經送人、吃掉了）。</li>
+      <li>藥妝、零食在日本拆開用了。</li>
+      <li>先託運才想到要刷 KIOSK，結果被判紅燈，行李拿不回來檢查。</li>
+      <li>太晚到機場，手續做到一半就得登機。</li>
+    </ul>
+    <p class="meta">如果有東西已經用掉或不見了，不要刷 KIOSK，直接到海關櫃台跟人員說明。</p>
+    <p class="meta">資料來源：<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html">日本觀光廳 消費稅免稅制度（リファンド方式）</a>、<a href="https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002.htm">國稅廳 リファンド方式特設頁</a>。各店退款方式與手續費不同，以店家說明為準。</p>
+  </div>
+</section>
+
 <section class="view" id="v-money">
   <h2>記帳</h2>
   <p class="status" id="syncst">還沒連上 Google 試算表，記帳先存在這台手機。</p>
@@ -199,12 +276,12 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
   <div class="card"><h3>分帳結算</h3><div id="settle"></div>
     <details><summary>改旅伴名字</summary><div class="form"><div><label for="n0">旅伴 1</label><input id="n0"></div><div><label for="n1">旅伴 2</label><input id="n1"></div><div style="align-self:end"><button class="btn" id="nsave">儲存</button></div></div></details>
   </div>
-  <div class="card"><h3>Google 試算表設定</h3>
+  <details class="card"><summary>Google 試算表設定（已設定好，通常不用動）</summary>
     <p class="meta">把 Apps Script 給你的「網頁應用程式網址」貼在這裡，記帳和清單就會存到試算表，兩人都看得到同一份。</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="surl" placeholder="https://script.google.com/macros/s/.../exec" aria-label="Apps Script 網址"><button class="btn pri" id="ssave">連線</button><button class="btn" id="sreload">重新整理</button></div>
     <p class="meta" style="margin-top:10px">設定好之後，按下面按鈕複製「分享連結」傳給國修，他打開就會自動連到同一份試算表。</p>
     <button class="btn" id="scopy">複製分享連結</button> <span class="status" id="scopyst"></span>
-  </div>
+  </details>
   <div class="card"><h3>明細</h3><div class="scroll"><table id="etab"><thead><tr><th>日期</th><th>項目</th><th>分類</th><th>付款</th><th class="n">日幣</th><th class="n">台幣</th><th></th></tr></thead><tbody></tbody></table></div><p class="meta" id="empty">還沒有記錄。上面輸入第一筆吧。</p></div>
 </section>
 
@@ -560,7 +637,7 @@ const INFO=[
 ['住宿','縣廳前阿爾蒙特飯店',`<p>沖縄県那覇市久茂地1-3-5<br>TEL 098-866-3811</p><p class="meta">Check-in 14:00–23:00・Check-out 11:00<br>離ゆいレール県庁前站走路 3 分鐘、國際通 1 分鐘<br>停車場 ¥1,100／晚（14:00–隔天 11:00），先到先停<br>自助早餐約 ¥1,650／人；有大浴場、投幣洗衣機</p>`],
 ['租車','Holiday Rent a Car',`<p>沖縄県那覇市西2-6-11・每天 08:00–20:00<br>那霸市區飯店免費送車、取車</p><p>12/19 08:30 送車到飯店・12/21 19:30 飯店還車</p><p class="meta">電話與預約編號：<b>待補</b>（看訂車確認信）<br><a href="https://holiday-rentacar.com">holiday-rentacar.com ↗</a></p><p class="meta">取車要帶：護照、台灣駕照正本、日文譯本。還車前加滿油。</p>`],
 ['開車','在沖繩開車',`<ul style="padding-left:18px;margin:6px 0"><li>靠<b>左</b>行駛，右轉要讓直行車</li><li>導航輸入<b>電話號碼</b>或 <b>MapCode</b> 最準（飯店 MapCode 33156138）</li><li>加油說：「レギュラー満タン、カードで」（普通汽油加滿，刷卡）</li><li>紅色倒三角「止まれ」＝一定要完全停車</li><li>那霸市區 07:30–09:00、17:00–19:00 很塞，時間抓寬一點</li><li>日本酒駕罰很重，有喝酒絕對不開車</li></ul>`],
-['回程','12/22 去機場與退稅',`<p>06:00 退房 → 県庁前站搭ゆいレール（約 13 分鐘、¥270）或計程車（約 ¥2,000）。</p><p class="meta">① 3F 出發大廳 10 號門旁 KIOSK 刷護照（託運前）。綠燈直接託運；紅燈帶商品到 9 號門旁海關櫃台。<br>② 出境後到 2F 管制區 42 號登機門旁的自動退稅機領日幣現金（06:00／06:45–21:30，扣約 1.1%）。<br>依你筆記：2026/11/1 起免稅改成先付含稅價、出境時海關確認後才退款，未稅滿 ¥5,000 起。</p>`],
+['回程','12/22 去機場與退稅',`<p>06:00 退房 → 県庁前站搭ゆいレール（約 13 分鐘、¥270）或計程車（約 ¥2,000）。</p><p class="meta">① 3F 出發大廳 10 號門旁 KIOSK 刷護照（託運前）。綠燈直接託運；紅燈帶商品到 9 號門旁海關櫃台。<br>② 出境後到 2F 管制區 42 號登機門旁的自動退稅機領日幣現金（06:00／06:45–21:30，扣約 1.1%）。<br>完整說明見「<a href="#tax">退稅新制</a>」分頁。</p>`],
 ['緊急','緊急電話',`<table><tr><td>報警</td><td class="n"><b>110</b></td></tr><tr><td>救護車、火災</td><td class="n"><b>119</b></td></tr><tr><td>台北駐日經濟文化代表處 那霸分處</td><td class="n">098-862-7008</td></tr><tr><td>那霸分處 急難救助（車禍、搶劫、危及生命）</td><td class="n">080-8056-0122</td></tr><tr><td>外交部旅外國人急難救助（台灣）</td><td class="n">0800-085-095</td></tr></table><p class="meta">台灣手機漫遊撥日本號碼：前面加 +81，去掉開頭的 0。</p>`],
 ['其他','電壓與付款',`<p class="meta">日本 100V、插頭和台灣一樣，不用轉接頭。大部分店能刷卡，但休息站、小吃店、投幣停車場常常只收現金。</p>`]];
 $('#ilist').innerHTML=INFO.map(x=>`<div class="card"><div class="meta">${x[0]}</div><h3>${x[1]}</h3>${x[2]}</div>`).join('')+
@@ -568,12 +645,18 @@ $('#ilist').innerHTML=INFO.map(x=>`<div class="card"><div class="meta">${x[0]}</
 ['2人です','兩位'],['予約した〇〇です','我有預約，名字是〇〇'],['おすすめは何ですか？','推薦什麼？'],['これをください','我要這個'],['お会計お願いします','麻煩結帳'],['カードで払えますか？','可以刷卡嗎？'],['免税できますか？','可以免稅嗎？'],['袋はいりません','不用袋子'],['トイレはどこですか？','廁所在哪裡？'],['ここに行きたいです','我想去這裡（搭配地圖）'],['レギュラー満タンでお願いします','普通汽油加滿'],['写真を撮ってもいいですか？','可以拍照嗎？']
 ].map(r=>`<tr><td style="font-size:18px;font-weight:700">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`;
 
+/* ===== 退稅計算 ===== */
+function taxCalc(){const p=+$('#taxin').value||0,r=+$('#taxk').value;const t=Math.floor(p*r/(100+r));const pre=p-t;
+ $('#taxout').textContent='約 ¥'+fmt(t);
+ $('#taxmeta').textContent=p?`≈ NT$ ${fmt(nt(t))}・未稅金額 ¥${fmt(pre)}${pre<5000?'（未滿 ¥5,000，這家店單筆不能退）':'（達到 ¥5,000 門檻）'}・實際可退金額會再扣店家或退稅公司的手續費`:'輸入金額看看';}
+$('#taxin').addEventListener('input',taxCalc);$('#taxk').addEventListener('change',taxCalc);
+
 /* ===== 倒數 ===== */
 (()=>{const t0=new Date(2026,11,18),n=new Date();const d0=new Date(n.getFullYear(),n.getMonth(),n.getDate());const dd=Math.round((t0-d0)/864e5);
  $('#cd').innerHTML=dd>0?`出發倒數 <b>${dd}</b> 天`:dd>-5?`旅行第 <b>${1-dd}</b> 天，玩得開心！`:'旅程結束，歡迎回家';})();
 
 /* ===== 路由 ===== */
-const VIEWS=['plan','food','shop','yen','weather','money','lists','info'];
+const VIEWS=['plan','food','shop','yen','weather','tax','money','lists','info'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});}
@@ -582,7 +665,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 renderDays();renderFood();renderShop();renderYen();renderMoney();renderLists();route();
 
 /* ===== Google 試算表同步 ===== */
-const SHEET_URL_IN_CODE='';  // 也可以直接把 Apps Script 網址貼在這兩個引號中間
+const SHEET_URL_IN_CODE='https://script.google.com/macros/s/AKfycbzIaymjAOcjTkoCEn4KRFjmkosQAPzmC8sfXO6hWPaedLF3iwC8jFxbVxRmbWybDf_YrQ/exec';  // 也可以直接把 Apps Script 網址貼在這兩個引號中間
 (()=>{const p=new URLSearchParams(location.search).get('sheet');if(p&&/^https:\/\/script\.google\.com\//.test(p)){LS.set('sheet',p);history.replaceState(null,'',location.pathname+location.hash)}})();
 const sheetUrl=()=>LS.get('sheet','')||SHEET_URL_IN_CODE;
 $('#surl').value=sheetUrl();

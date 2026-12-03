@@ -112,7 +112,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
   </svg>
 </header>
 <nav><div class="scroll" id="nav">
-  <a href="#plan">每日行程</a><a href="#food">餐廳</a><a href="#shop">景點・逛街</a><a href="#yen">匯率換算</a><a href="#weather">天氣</a><a href="#tax">退稅新制</a><a href="#money">記帳</a><a href="#lists">清單</a><a href="#info">實用資訊</a>
+  <a href="#plan">每日行程</a><a href="#food">餐廳</a><a href="#shop">景點・逛街</a><a href="#yen">匯率換算</a><a href="#weather">天氣</a><a href="#tax">退稅新制</a><a href="#money">記帳</a><a href="#buy">代購</a><a href="#want">想買</a><a href="#lists">清單</a><a href="#info">實用資訊</a>
 </div></nav>
 
 <main class="wrap">
@@ -262,7 +262,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
       <div style="grid-column:span 2"><label for="en">項目</label><input id="en" required placeholder="例：燒肉五苑晚餐"></div>
       <div><label for="ea">金額（日幣）</label><input id="ea" type="number" inputmode="decimal" required placeholder="¥"></div>
       <div><label for="ec">分類</label><select id="ec"></select></div>
-      <div><label for="ep">付款方式</label><select id="ep"><option>現金</option><option>信用卡</option><option>IC卡</option><option>其他</option></select></div>
+      <div><label for="ep">付款方式</label><select id="ep"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>IC卡</option><option>其他</option></select></div>
       <div><label for="ew">誰付的</label><select id="ew"></select></div>
       <div><label for="es">分攤</label><select id="es"><option value="split">兩人平分</option><option value="own">只算付款人</option></select></div>
       <div style="align-self:end"><button class="btn pri" style="width:100%">記下來</button></div>
@@ -285,13 +285,72 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
   <div class="card"><h3>明細</h3><div class="scroll"><table id="etab"><thead><tr><th>日期</th><th>項目</th><th>分類</th><th>付款</th><th class="n">日幣</th><th class="n">台幣</th><th></th></tr></thead><tbody></tbody></table></div><p class="meta" id="empty">還沒有記錄。上面輸入第一筆吧。</p></div>
 </section>
 
+<section class="view" id="v-buy">
+  <h2>代購</h2>
+  <p class="status" id="buyst" style="font-size:15px;font-weight:700"></p>
+  <div class="card"><div class="kpi" id="bkpi"></div></div>
+  <details class="card"><summary>報價設定：<span id="bsetsum"></span></summary>
+    <div class="form" style="margin-top:8px">
+      <div><label for="qrate">報價匯率（含稅價 ×）</label><input id="qrate" type="number" step="0.001" inputmode="decimal"></div>
+      <div><label for="qcig">菸 加價 %</label><input id="qcig" type="number" step="1" inputmode="decimal"></div>
+      <div style="align-self:end"><button class="btn" type="button" id="qsave">儲存設定</button></div>
+    </div>
+    <p class="meta">報價＝含稅單價 × 報價匯率（菸再加上加價 %），四捨五入到元。「賺多少」的成本用「匯率換算」頁的匯率換算，想算準一點，可以在那頁填台灣銀行的「現金賣出」或你的刷卡匯率。</p>
+  </details>
+  <div class="card">
+    <h3 style="margin-bottom:10px" id="bftitle">新增代購</h3>
+    <form id="bf" class="form">
+      <div><label for="bwho">訂購人</label><input id="bwho" required list="bwholist" placeholder="例：小美"><datalist id="bwholist"></datalist></div>
+      <div><label for="bsrc">訂購來源</label><input id="bsrc" list="bsrclist" placeholder="Threads、FB…"><datalist id="bsrclist"><option value="Threads"><option value="FB"><option value="IG"><option value="LINE"><option value="朋友"><option value="家人"></datalist></div>
+      <div style="grid-column:span 2"><label for="bitem">商品</label><input id="bitem" required placeholder="例：曬黑娃娃 吊飾"></div>
+      <div><label for="bkind">類型</label><select id="bkind"><option value="g">一般商品（稅 10%）</option><option value="f">食品飲料（稅 8%）</option><option value="c">菸（稅 10%，加價）</option></select></div>
+      <div><label for="bqty">數量</label><input id="bqty" type="number" inputmode="numeric" min="1" value="1"></div>
+      <div><label for="bprice">含稅單價（日幣）</label><input id="bprice" type="number" inputmode="decimal" placeholder="標價含稅"></div>
+      <div><label for="bpre">未稅單價（日幣）</label><input id="bpre" type="number" inputmode="decimal" placeholder="填一個就會自動算另一個"></div>
+      <div><label for="bx">含稅價 × <span id="bxr">0.24</span>（台幣）</label><input id="bx" readonly tabindex="-1" style="background:var(--card)"></div>
+      <div><label for="bquote">報價單價（台幣）</label><input id="bquote" type="number" inputmode="decimal" placeholder="自動帶入，可以改"></div>
+      <div><label for="bshop">哪裡買</label><input id="bshop" placeholder="例：Bic Camera"></div>
+      <div><label for="bpay">付款方式</label><select id="bpay"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>IC卡</option><option>其他</option></select></div>
+      <div><label for="btf">有沒有辦免稅</label><select id="btf"><option value="0">沒有辦免稅</option><option value="1">有辦免稅（會退稅）</option></select></div>
+      <div><label for="bstat">狀態</label><select id="bstat"><option>待買</option><option>已買到</option><option>買不到</option><option>已交貨</option></select></div>
+      <div style="grid-column:span 2"><label for="bnote">備註</label><input id="bnote" placeholder="例：要粉紅色"></div>
+      <div style="grid-column:1/-1" class="card" id="bprev"></div>
+      <div style="align-self:end;display:flex;gap:8px"><button class="btn pri" style="flex:1" id="bsave">新增</button><button class="btn" type="button" id="bcancel" style="display:none">取消</button></div>
+    </form>
+  </div>
+  <div class="filters" id="bfil"></div>
+  <div id="blist"></div>
+</section>
+
+<section class="view" id="v-want">
+  <h2>想買的東西</h2>
+  <p class="status" id="wantst" style="font-size:15px;font-weight:700"></p>
+  <div class="card"><div class="kpi" id="wkpi"></div></div>
+  <div class="card">
+    <h3 style="margin-bottom:10px" id="wftitle">新增想買的東西</h3>
+    <form id="wf" class="form">
+      <div style="grid-column:span 2"><label for="witem">想買的東西</label><input id="witem" required placeholder="例：tutuanna 襪子"></div>
+      <div><label for="wfor">買給誰</label><input id="wfor" list="wforlist" value="自己"><datalist id="wforlist"><option value="自己"><option value="國修"><option value="媽媽"><option value="爸爸"><option value="家人"><option value="朋友"></datalist></div>
+      <div><label for="wch">購買通路</label><input id="wch" list="wchlist" placeholder="例：AEON 那霸 2F"><datalist id="wchlist"><option value="唐吉訶德"><option value="Bic Camera"><option value="AEON 來客夢"><option value="iias 豐崎"><option value="PARCO CITY"><option value="DFS"><option value="國際通"><option value="機場"><option value="超市"><option value="藥妝店"></datalist></div>
+      <div><label for="wkind">類型</label><select id="wkind"><option value="g">一般商品（稅 10%）</option><option value="f">食品飲料（稅 8%）</option></select></div>
+      <div><label for="wqty">數量</label><input id="wqty" type="number" inputmode="numeric" min="1" value="1"></div>
+      <div><label for="wprice">含稅單價（日幣）</label><input id="wprice" type="number" inputmode="decimal" placeholder="標價含稅"></div>
+      <div><label for="wpre">未稅單價（日幣）</label><input id="wpre" type="number" inputmode="decimal" placeholder="填一個就會自動算另一個"></div>
+      <div><label for="wpay">付款方式</label><select id="wpay"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>IC卡</option><option>其他</option></select></div>
+      <div style="grid-column:span 2"><label for="wnote">備註</label><input id="wnote" placeholder="例：要 M 號"></div>
+      <div style="align-self:end;display:flex;gap:8px"><button class="btn pri" style="flex:1" id="wsave">新增</button><button class="btn" type="button" id="wcancel" style="display:none">取消</button></div>
+    </form>
+    <p class="meta">價錢不知道可以先空白，買到再按「修改」補上。勾「已買」不會自動記進「記帳」，要算進兩人分帳的話，記帳頁再記一筆。</p>
+  </div>
+  <div class="filters" id="wfil"></div>
+  <div id="wlist2"></div>
+</section>
+
 <section class="view" id="v-lists">
   <h2>清單</h2>
   <div class="grid">
     <div class="card"><h3>出發前準備</h3><ul class="chk" id="prep"></ul></div>
-    <div class="card"><h3>想買的東西</h3>
-      <form id="sform" style="display:flex;gap:8px;margin:8px 0"><input id="sin" placeholder="新增要買的東西" aria-label="新增購物項目"><button class="btn pri" style="flex:none">加入</button></form>
-      <ul class="chk" id="shopl"></ul></div>
+    <div class="card"><h3>想買的東西</h3><p>已經搬到「<a href="#want">想買</a>」分頁，可以填買給誰、通路、價錢和付款方式。</p></div>
   </div>
 </section>
 
@@ -538,10 +597,10 @@ function renderYen(){
 }
 $('#jpy').addEventListener('input',conv);$('#twdin').addEventListener('input',conv);
 $('#qk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#jpy').value=b.dataset.v;conv()});
-let rt;$('#rate').addEventListener('input',()=>{const v=+$('#rate').value;if(!(v>0))return;st.rate=v;clearTimeout(rt);rt=setTimeout(()=>{saveSt();renderYen();renderMoney()},600)});
+let rt;$('#rate').addEventListener('input',()=>{const v=+$('#rate').value;if(!(v>0))return;st.rate=v;clearTimeout(rt);rt=setTimeout(()=>{saveSt();renderYen();renderMoney();renderBuy();renderWant()},600)});
 $('#rateReset').addEventListener('click',()=>{st.rate=0;saveSt();renderYen();renderMoney()});
 async function getRate(){
- const done=(r,t,src)=>{live={r,t,src};LS.set('live',live);renderYen();renderMoney()};
+ const done=(r,t,src)=>{live={r,t,src};LS.set('live',live);renderYen();renderMoney();renderBuy();renderWant()};
  try{const j=await (await fetch('https://open.er-api.com/v6/latest/JPY')).json();
   if(j.result==='success'&&j.rates&&j.rates.TWD){const d=new Date(j.time_last_update_unix*1000);return done(j.rates.TWD,(d.getMonth()+1)+'/'+d.getDate(),'er-api')}}catch(e){}
  try{const j=await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.json')).json();
@@ -622,15 +681,11 @@ const PREP=[
 ['p10','信用卡＋少量日幣現金（休息站、小店、停車場常收現金）'],['p11','Suica／ICOCA（搭ゆいレール、超商都能用）'],['p12','行動電源放隨身行李，不能託運'],
 ['p13','防風外套（12 月海風很冷）'],['p14','Google 地圖先存好要去的地點'],['p15','日本折價券：sainteat.tw/japan-coupon 先存好'],['p16','12/19 下午看北谷町 IG @chatan_do 確認有沒有放煙火']];
 const SHOP0=['曬黑娃娃（Bic Camera）','tutuanna 襪子（AEON 那霸 2F）','達摩御守（西來院）','黑糖、雪鹽（世豐商店）','麵包超人（山田電機）','米餅（Birthday）','紅芋／黑糖年輪蛋糕（FUKUGIYA）','機場 2F 海關前蘋果派'];
-if(!st.shop.length&&!LS.get('shopInit',false)){st.shop=SHOP0.map((t,i)=>({id:'s'+i,t,done:false}));LS.set('shopInit',true)}
 function renderLists(){
  $('#prep').innerHTML=PREP.map(([id,t])=>`<li class="${st.checks[id]?'done':''}"><input type="checkbox" id="${id}" ${st.checks[id]?'checked':''}><span><label for="${id}" style="color:inherit;font-size:16px;margin:0">${t}</label></span></li>`).join('');
- $('#shopl').innerHTML=st.shop.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" data-s="${esc(s.id)}" ${s.done?'checked':''} aria-label="已買"><span>${esc(s.t)}</span><button class="x" data-x="${esc(s.id)}" aria-label="刪除">×</button></li>`).join('')||'<li class="meta">清單是空的</li>';
 }
 $('#prep').addEventListener('change',e=>{st.checks[e.target.id]=e.target.checked;saveSt();renderLists()});
-$('#shopl').addEventListener('change',e=>{const s=st.shop.find(x=>x.id===e.target.dataset.s);if(s){s.done=e.target.checked;saveSt();renderLists()}});
-$('#shopl').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;st.shop=st.shop.filter(x=>x.id!==b.dataset.x);saveSt();renderLists()});
-$('#sform').addEventListener('submit',e=>{e.preventDefault();const t=$('#sin').value.trim();if(!t)return;st.shop.push({id:'s'+Date.now().toString(36),t,done:false});$('#sin').value='';saveSt();renderLists()});
+
 
 /* ===== 實用資訊 ===== */
 const INFO=[
@@ -645,6 +700,100 @@ $('#ilist').innerHTML=INFO.map(x=>`<div class="card"><div class="meta">${x[0]}</
 ['2人です','兩位'],['予約した〇〇です','我有預約，名字是〇〇'],['おすすめは何ですか？','推薦什麼？'],['これをください','我要這個'],['お会計お願いします','麻煩結帳'],['カードで払えますか？','可以刷卡嗎？'],['免税できますか？','可以免稅嗎？'],['袋はいりません','不用袋子'],['トイレはどこですか？','廁所在哪裡？'],['ここに行きたいです','我想去這裡（搭配地圖）'],['レギュラー満タンでお願いします','普通汽油加滿'],['写真を撮ってもいいですか？','可以拍照嗎？']
 ].map(r=>`<tr><td style="font-size:18px;font-weight:700">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`;
 
+/* ===== 代購 ===== */
+let buys=LS.get('buys',[]),bfil='全部',bedit=null,tblOld=false,qManual=false;
+const BST=['待買','已買到','買不到','已交貨'],KIND={g:'一般',f:'食品',c:'菸'};
+const qrate=()=>+st.qrate>0?+st.qrate:0.24, qcig=()=>st.qcig!==undefined&&st.qcig!==''&&!isNaN(+st.qcig)?+st.qcig:15;
+const trOf=k=>k==='f'?8:10, preOf=(p,k)=>Math.round(p*100/(100+trOf(k))), incOf=(pre,k)=>Math.round(pre*(100+trOf(k))/100);
+// 含稅／未稅兩格互相帶入
+function linkPrice(inc,pre,kind,after){let last='inc';
+ $(inc).addEventListener('input',()=>{last='inc';const v=+$(inc).value;$(pre).value=v?preOf(v,$(kind).value):'';after&&after()});
+ $(pre).addEventListener('input',()=>{last='pre';const v=+$(pre).value;$(inc).value=v?incOf(v,$(kind).value):'';after&&after()});
+ $(kind).addEventListener('change',()=>{if(last==='inc'){const v=+$(inc).value;$(pre).value=v?preOf(v,$(kind).value):''}else{const v=+$(pre).value;$(inc).value=v?incOf(v,$(kind).value):''}after&&after()});}
+function bAuto(p,kind){return {x:Math.round(p*qrate()),q:Math.round(p*qrate()*(kind==='c'?1+qcig()/100:1))}}
+function bCalc(b){
+ const q=Math.max(1,+b.qty||1),p=+b.price||0,pre=+b.pre||(p?preOf(p,b.kind):0),a=bAuto(p,b.kind);
+ const qu=+b.quote>0?+b.quote:a.q, refund=b.tf?Math.max(0,(p-pre)*q):0, costJ=p*q-refund, costN=Math.round(costJ*rate());
+ return {q,p,pre,x:a.x,auto:a.q,qu,qt:qu*q,refund,costJ,costN,profit:qu*q-costN};
+}
+function bFormAuto(){const p=+$('#bprice').value||0,a=bAuto(p,$('#bkind').value);$('#bx').value=p?a.x:'';$('#bxr').textContent=qrate();if(!qManual)$('#bquote').value=p?a.q:'';bPrev()}
+function bPrev(){const c=bCalc({qty:$('#bqty').value,price:$('#bprice').value,pre:$('#bpre').value,kind:$('#bkind').value,tf:$('#btf').value==='1',quote:$('#bquote').value});
+ $('#bprev').innerHTML=c.p?`<div class="kpi" style="gap:16px"><div>報價${c.q>1?`（×${c.q}）`:''}<b style="font-size:22px">NT$ ${fmt(c.qt)}</b><span class="meta">${qManual?'自訂報價':$('#bkind').value==='c'?`含稅 ¥${fmt(c.p)} × ${qrate()} × ${1+qcig()/100}`:`含稅 ¥${fmt(c.p)} × ${qrate()}`}</span></div><div>預估賺<b style="font-size:22px;color:${c.profit<0?'var(--coral)':'var(--sea)'}">NT$ ${fmt(c.profit)}</b><span class="meta">成本約 NT$ ${fmt(c.costN)}${c.refund?`（已扣退稅 ¥${fmt(c.refund)}）`:''}</span></div></div>`:'<p class="meta" style="margin:0">填含稅或未稅單價，會自動算出另一個、× 報價匯率的價錢、報價和預估賺多少。</p>'}
+linkPrice('#bprice','#bpre','#bkind',bFormAuto);
+$('#bquote').addEventListener('input',()=>{qManual=$('#bquote').value!=='';bPrev()});
+['#bqty','#btf'].forEach(id=>$(id).addEventListener('input',bPrev));$('#bkind').addEventListener('change',bFormAuto);
+function renderBuy(){
+ $('#qrate').value=qrate();$('#qcig').value=qcig();$('#bsetsum').textContent=`含稅價 × ${qrate()}、菸 +${qcig()}%`;$('#bxr').textContent=qrate();
+ const L=[...buys].sort((a,b)=>String(a.who).localeCompare(String(b.who),'zh-Hant')||String(a.ts).localeCompare(String(b.ts)));
+ const ok=L.filter(b=>b.stat!=='買不到');const C=ok.map(bCalc);
+ const quote=C.reduce((s,c)=>s+c.qt,0),unpaid=ok.reduce((s,b,i)=>s+(b.paid?0:C[i].qt),0),profit=C.reduce((s,c)=>s+c.profit,0),cost=C.reduce((s,c)=>s+c.costN,0);
+ $('#bkpi').innerHTML=`<div>報價合計<b>NT$ ${fmt(quote)}</b><span class="meta">${ok.length} 項・待買 ${L.filter(b=>b.stat==='待買').length} 項</span></div><div>還沒收的錢<b>NT$ ${fmt(unpaid)}</b></div><div>預估賺<b style="color:${profit<0?'var(--coral)':'var(--sea)'}">NT$ ${fmt(profit)}</b><span class="meta">成本約 NT$ ${fmt(cost)}</span></div>`;
+ $('#bwholist').innerHTML=[...new Set(L.map(b=>b.who))].map(w=>`<option value="${esc(w)}">`).join('');
+ const people=['全部',...new Set(L.map(b=>b.who))];if(!people.includes(bfil))bfil='全部';
+ $('#bfil').innerHTML=people.map(p=>`<button class="${p===bfil?'on':''}">${esc(p)}</button>`).join('');
+ const groups={};L.filter(b=>bfil==='全部'||b.who===bfil).forEach(b=>(groups[b.who]=groups[b.who]||[]).push(b));
+ $('#blist').innerHTML=Object.entries(groups).map(([w,arr])=>{
+  const g=arr.filter(b=>b.stat!=='買不到'),gc=g.map(bCalc);const gq=gc.reduce((s,c)=>s+c.qt,0),gu=g.reduce((s,b,i)=>s+(b.paid?0:gc[i].qt),0),gp=gc.reduce((s,c)=>s+c.profit,0);
+  const srcs=[...new Set(arr.map(b=>b.src).filter(Boolean))].join('、');
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>${esc(w)}${srcs?` <span class="tag">${esc(srcs)}</span>`:''}</h3><button class="btn" data-copy="${esc(w)}">複製明細給 ${esc(w)}</button></div>
+  <p class="meta">應收 NT$ ${fmt(gq)}・<b style="color:var(--coral)">未收 NT$ ${fmt(gu)}</b>・預估賺 NT$ ${fmt(gp)}</p>
+  <ul class="chk">${arr.map(b=>{const c=bCalc(b);return `<li style="flex-wrap:wrap" class="${b.stat==='買不到'?'done':''}"><div style="flex:1 1 240px"><span style="font-weight:700">${esc(b.item)}</span> ×${c.q} <span class="tag ${b.kind==='c'?'eat':''}">${KIND[b.kind]||'一般'}</span>${b.shop?`<span class="meta">${esc(b.shop)}</span>`:''}
+   <div class="meta">${c.p?`含稅 ¥${fmt(c.p)}／未稅 ¥${fmt(c.pre)}・×${qrate()} NT$ ${fmt(c.x)}・報價 NT$ ${fmt(c.qu)}${c.q>1?`×${c.q}＝NT$ ${fmt(c.qt)}`:''}・<b>賺 NT$ ${fmt(c.profit)}</b>${b.tf?`・免稅退 ¥${fmt(c.refund)}`:''}`:'還沒填價錢'}${b.pay?`・${esc(b.pay)}`:''}${b.src?`・來源 ${esc(b.src)}`:''}${b.note?`・${esc(b.note)}`:''}</div></div>
+   <select data-st="${esc(b.id)}" aria-label="狀態" style="width:auto">${BST.map(x=>`<option ${x===b.stat?'selected':''}>${x}</option>`).join('')}</select>
+   <label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);font-size:15px"><input type="checkbox" data-paid="${esc(b.id)}" ${b.paid?'checked':''} style="width:22px;height:22px;min-height:0">已收款</label>
+   <button class="btn" data-edit="${esc(b.id)}">修改</button><button class="btn" data-bdel="${esc(b.id)}">刪除</button></li>`}).join('')}</ul></div>`}).join('')||'<div class="card"><p class="meta">還沒有代購項目。上面新增第一筆吧。</p></div>';
+ bPrev();
+}
+function buyOp(b){const c=bCalc(b);return {action:'buy',x:{...b,pre:c.pre,x24:c.x,qu:c.qu,qt:c.qt,costN:c.costN,profit:c.profit}}}
+function saveBuy(b){b.ts=b.ts||new Date().toISOString();const i=buys.findIndex(x=>x.id===b.id);if(i<0)buys.push(b);else buys[i]=b;LS.set('buys',buys);renderBuy();push(buyOp(b))}
+function resetBF(){bedit=null;qManual=false;$('#bf').reset();$('#bqty').value=1;$('#bx').value='';$('#bsave').textContent='新增';$('#bftitle').textContent='新增代購';$('#bcancel').style.display='none';bPrev()}
+$('#bf').addEventListener('submit',e=>{e.preventDefault();const who=$('#bwho').value.trim(),item=$('#bitem').value.trim();if(!who||!item)return;
+ const old=bedit?buys.find(x=>x.id===bedit):null;
+ saveBuy({id:old?old.id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),who,src:$('#bsrc').value.trim(),item,kind:$('#bkind').value,qty:Math.max(1,+$('#bqty').value||1),price:+$('#bprice').value||0,pre:+$('#bpre').value||0,quote:+$('#bquote').value||0,shop:$('#bshop').value.trim(),pay:$('#bpay').value,tf:$('#btf').value==='1',stat:$('#bstat').value,paid:old?!!old.paid:false,note:$('#bnote').value.trim(),ts:old?old.ts:''});
+ const kw=who,ks=$('#bsrc').value,kp=$('#bpay').value;resetBF();$('#bwho').value=kw;$('#bsrc').value=ks;$('#bpay').value=kp;$('#bitem').focus()});
+$('#bcancel').addEventListener('click',resetBF);
+$('#qsave').addEventListener('click',()=>{const r=+$('#qrate').value,c=$('#qcig').value;if(r>0)st.qrate=r;if(c!==''&&!isNaN(+c))st.qcig=+c;saveSt();renderBuy();bFormAuto()});
+$('#bfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bfil=b.textContent;renderBuy()});
+$('#blist').addEventListener('change',e=>{const t=e.target;const id=t.dataset.st||t.dataset.paid;const b=buys.find(x=>x.id===id);if(!b)return;
+ if(t.dataset.st)b.stat=t.value;else b.paid=t.checked;saveBuy({...b})});
+$('#blist').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.edit){const b=buys.find(x=>x.id===t.dataset.edit);if(!b)return;const c=bCalc(b);bedit=b.id;$('#bwho').value=b.who;$('#bsrc').value=b.src||'';$('#bitem').value=b.item;$('#bkind').value=b.kind||'g';$('#bqty').value=b.qty;$('#bprice').value=b.price||'';$('#bpre').value=b.price?c.pre:'';$('#bx').value=b.price?c.x:'';$('#bquote').value=c.p?c.qu:'';qManual=!!(c.p&&c.qu!==c.auto);$('#bshop').value=b.shop||'';$('#bpay').value=b.pay||'現金';$('#btf').value=b.tf?'1':'0';$('#bstat').value=b.stat;$('#bnote').value=b.note||'';$('#bsave').textContent='儲存修改';$('#bftitle').textContent='修改代購';$('#bcancel').style.display='';bPrev();$('#bf').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.dataset.bdel){if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.c='';t.textContent='刪除'}},3000);return}
+  buys=buys.filter(x=>x.id!==t.dataset.bdel);LS.set('buys',buys);renderBuy();push({action:'buydel',id:t.dataset.bdel});return}
+ if(t.dataset.copy){const w=t.dataset.copy;const arr=buys.filter(b=>b.who===w);const ok=arr.filter(b=>b.stat!=='買不到');
+  const lines=[`${w} 的沖繩代購明細`,...arr.map(b=>{const c=bCalc(b);return b.stat==='買不到'?`・${b.item} ×${c.q}（買不到，不收錢）`:`・${b.item} ×${c.q}　NT$ ${fmt(c.qt)}${b.stat==='待買'?'（還沒買）':''}`}),`合計 NT$ ${fmt(ok.reduce((s,b)=>s+bCalc(b).qt,0))}`];
+  const un=ok.filter(b=>!b.paid).reduce((s,b)=>s+bCalc(b).qt,0);if(un)lines.push(`尚未付款 NT$ ${fmt(un)}`);
+  try{await navigator.clipboard.writeText(lines.join('\n'));t.textContent='已複製，貼到 LINE 就好'}catch(err){t.textContent='複製失敗，請再按一次'}
+  setTimeout(()=>{if(t.isConnected)t.textContent='複製明細給 '+w},2500)}});
+
+/* ===== 想買的東西 ===== */
+let wants=LS.get('wants',[]),wfil='全部',wedit=null;
+if(!wants.length&&!LS.get('wantInit',false)){wants=(st.shop&&st.shop.length?st.shop.map(x=>({id:'w_'+x.id,item:x.t,done:!!x.done})):SHOP0.map((t,i)=>({id:'w_s'+i,item:t,done:false}))).map(w=>({forWho:'自己',ch:'',kind:'g',qty:1,price:0,pre:0,pay:'',note:'',ts:'',...w}));LS.set('wants',wants);LS.set('wantInit',true)}
+linkPrice('#wprice','#wpre','#wkind');
+const wCalc=w=>{const q=Math.max(1,+w.qty||1),p=+w.price||0;return {q,p,pre:+w.pre||(p?preOf(p,w.kind):0),tot:p*q}};
+function wantOp(w){const c=wCalc(w);return {action:'want',x:{...w,pre:c.pre,tot:c.tot,ntd:nt(c.tot)}}}
+function renderWant(){
+ const L=[...wants].sort((a,b)=>String(a.forWho).localeCompare(String(b.forWho),'zh-Hant')||String(a.ts).localeCompare(String(b.ts)));
+ const tot=L.reduce((s,w)=>s+wCalc(w).tot,0),bought=L.filter(w=>w.done).reduce((s,w)=>s+wCalc(w).tot,0);
+ $('#wkpi').innerHTML=`<div>預計花費<b>¥${fmt(tot)}</b><span class="meta">約 NT$ ${fmt(nt(tot))}・${L.length} 項</span></div><div>已買<b>${L.filter(w=>w.done).length} 項</b><span class="meta">¥${fmt(bought)}（約 NT$ ${fmt(nt(bought))}）</span></div><div>還沒買<b>${L.filter(w=>!w.done).length} 項</b></div>`;
+ const fs=['全部','還沒買',...new Set(L.map(w=>w.forWho||'自己'))];if(!fs.includes(wfil))wfil='全部';
+ $('#wfil').innerHTML=fs.map(p=>`<button class="${p===wfil?'on':''}">${esc(p)}</button>`).join('');
+ const groups={};L.filter(w=>wfil==='全部'||(wfil==='還沒買'?!w.done:(w.forWho||'自己')===wfil)).forEach(w=>(groups[w.forWho||'自己']=groups[w.forWho||'自己']||[]).push(w));
+ $('#wlist2').innerHTML=Object.entries(groups).map(([f,arr])=>`<div class="card"><h3>買給 ${esc(f)}</h3><p class="meta">${arr.length} 項・約 ¥${fmt(arr.reduce((s,w)=>s+wCalc(w).tot,0))}</p><ul class="chk">${arr.map(w=>{const c=wCalc(w);return `<li style="flex-wrap:wrap" class="${w.done?'done':''}"><input type="checkbox" data-wd="${esc(w.id)}" ${w.done?'checked':''} aria-label="已買"><div style="flex:1 1 220px"><span style="font-weight:700">${esc(w.item)}</span>${c.q>1?` ×${c.q}`:''}<div class="meta">${w.ch?`${esc(w.ch)}・`:''}${c.p?`含稅 ¥${fmt(c.p)}／未稅 ¥${fmt(c.pre)}${c.q>1?`・小計 ¥${fmt(c.tot)}`:''}（約 NT$ ${fmt(nt(c.tot))}）`:'價錢未填'}${w.pay?`・${esc(w.pay)}`:''}${w.note?`・${esc(w.note)}`:''}</div></div><button class="btn" data-wedit="${esc(w.id)}">修改</button><button class="btn" data-wdel="${esc(w.id)}">刪除</button></li>`}).join('')}</ul></div>`).join('')||'<div class="card"><p class="meta">清單是空的。</p></div>';
+}
+function saveWant(w){w.ts=w.ts||new Date().toISOString();const i=wants.findIndex(x=>x.id===w.id);if(i<0)wants.push(w);else wants[i]=w;LS.set('wants',wants);renderWant();push(wantOp(w))}
+function resetWF(){wedit=null;$('#wf').reset();$('#wqty').value=1;$('#wfor').value='自己';$('#wsave').textContent='新增';$('#wftitle').textContent='新增想買的東西';$('#wcancel').style.display='none'}
+$('#wf').addEventListener('submit',e=>{e.preventDefault();const item=$('#witem').value.trim();if(!item)return;const old=wedit?wants.find(x=>x.id===wedit):null;
+ saveWant({id:old?old.id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),item,forWho:$('#wfor').value.trim()||'自己',ch:$('#wch').value.trim(),kind:$('#wkind').value,qty:Math.max(1,+$('#wqty').value||1),price:+$('#wprice').value||0,pre:+$('#wpre').value||0,pay:$('#wpay').value,done:old?!!old.done:false,note:$('#wnote').value.trim(),ts:old?old.ts:''});
+ const kf=$('#wfor').value,kp=$('#wpay').value;resetWF();$('#wfor').value=kf;$('#wpay').value=kp;$('#witem').focus()});
+$('#wcancel').addEventListener('click',resetWF);
+$('#wfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wfil=b.textContent;renderWant()});
+$('#wlist2').addEventListener('change',e=>{const w=wants.find(x=>x.id===e.target.dataset.wd);if(w){w.done=e.target.checked;saveWant({...w})}});
+$('#wlist2').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.wedit){const w=wants.find(x=>x.id===t.dataset.wedit);if(!w)return;const c=wCalc(w);wedit=w.id;$('#witem').value=w.item;$('#wfor').value=w.forWho||'自己';$('#wch').value=w.ch||'';$('#wkind').value=w.kind||'g';$('#wqty').value=w.qty||1;$('#wprice').value=w.price||'';$('#wpre').value=w.price?c.pre:'';$('#wpay').value=w.pay||'現金';$('#wnote').value=w.note||'';$('#wsave').textContent='儲存修改';$('#wftitle').textContent='修改想買的東西';$('#wcancel').style.display='';$('#wf').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.dataset.wdel){if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.c='';t.textContent='刪除'}},3000);return}
+  wants=wants.filter(x=>x.id!==t.dataset.wdel);LS.set('wants',wants);renderWant();push({action:'wantdel',id:t.dataset.wdel})}});
+
 /* ===== 退稅計算 ===== */
 function taxCalc(){const p=+$('#taxin').value||0,r=+$('#taxk').value;const t=Math.floor(p*r/(100+r));const pre=p-t;
  $('#taxout').textContent='約 ¥'+fmt(t);
@@ -656,13 +805,13 @@ $('#taxin').addEventListener('input',taxCalc);$('#taxk').addEventListener('chang
  $('#cd').innerHTML=dd>0?`出發倒數 <b>${dd}</b> 天`:dd>-5?`旅行第 <b>${1-dd}</b> 天，玩得開心！`:'旅程結束，歡迎回家';})();
 
 /* ===== 路由 ===== */
-const VIEWS=['plan','food','shop','yen','weather','tax','money','lists','info'];
+const VIEWS=['plan','food','shop','yen','weather','tax','money','buy','want','lists','info'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
-renderDays();renderFood();renderShop();renderYen();renderMoney();renderLists();route();
+renderDays();renderFood();renderShop();renderYen();renderMoney();renderLists();renderBuy();renderWant();route();
 
 /* ===== Google 試算表同步 ===== */
 const SHEET_URL_IN_CODE='https://script.google.com/macros/s/AKfycbzIaymjAOcjTkoCEn4KRFjmkosQAPzmC8sfXO6hWPaedLF3iwC8jFxbVxRmbWybDf_YrQ/exec';  // 也可以直接把 Apps Script 網址貼在這兩個引號中間
@@ -675,8 +824,9 @@ function push(op){if(!sheetUrl())return;queue.push(op);LS.set('queue',queue);flu
 async function flush(){
  if(busy||!queue.length||!sheetUrl())return;busy=true;
  try{while(queue.length){const op=queue[0];
+   const TB=['buy','buydel','want','wantdel'];if(tblOld&&TB.includes(op.action)){const i=queue.findIndex(o=>!TB.includes(o.action));if(i<0)break;queue.push(...queue.splice(0,i));continue}
    const r=await (await fetch(sheetUrl(),{method:'POST',body:JSON.stringify(op)})).json();
-   if(!r.ok)throw new Error(r.error||'fail');queue.shift();LS.set('queue',queue)}
+   if(!r.ok){if(String(r.error).includes('unknown action')&&TB.includes(op.action)){tblOld=true;continue}throw new Error(r.error||'fail')}queue.shift();LS.set('queue',queue)}
   setSt('✅ 已存到 Google 試算表，兩人看到的是同一份。');
  }catch(e){setSt(`⚠️ 目前連不上試算表，有 ${queue.length} 筆會在有網路時自動補存。`)}
  busy=false;
@@ -697,9 +847,20 @@ async function pull(){
   exps=[...remote,...pendAdd.filter(x=>!ids.has(x.id))];
   const sy={};exps.forEach(x=>sy[x.id]=1);LS.set('synced',sy);LS.set('exps',exps);
   if(r.state&&typeof r.state==='object'&&!queue.some(o=>o.action==='state')){const d=r.state;
-   st={names:Array.isArray(d.names)&&d.names.length===2?d.names.map(String):st.names,checks:d.checks&&typeof d.checks==='object'?{...d.checks}:st.checks,shop:Array.isArray(d.shop)?d.shop.map(x=>({id:String(x.id),t:String(x.t),done:!!x.done})):st.shop,rate:+d.rate>0?+d.rate:0};LS.set('state',st)}
+   st={names:Array.isArray(d.names)&&d.names.length===2?d.names.map(String):st.names,checks:d.checks&&typeof d.checks==='object'?{...d.checks}:st.checks,shop:Array.isArray(d.shop)?d.shop.map(x=>({id:String(x.id),t:String(x.t),done:!!x.done})):st.shop,rate:+d.rate>0?+d.rate:0,qrate:+d.qrate>0?+d.qrate:0.24,qcig:d.qcig!==undefined&&!isNaN(+d.qcig)?+d.qcig:15};LS.set('state',st)}
   else if(!r.state){queue.push({action:'state',state:st});LS.set('queue',queue)}
-  renderMoney();renderLists();renderYen();
+  const KD=['g','f','c'];
+  const merge=(arr,cur,lsKey,syKey,addA,delA,map,op)=>{const pend=new Set(queue.filter(o=>o.action===delA).map(o=>o.id));const pb=queue.filter(o=>o.action===addA).map(o=>o.x||o.b);
+   const rb=arr.filter(x=>x&&x.id&&!pend.has(String(x.id))).map(map);const rid=new Set(rb.map(x=>x.id));const sy=LS.get(syKey,{});
+   cur.filter(x=>!rid.has(x.id)&&!sy[x.id]&&!pb.some(p=>p.id===x.id)).forEach(x=>{queue.push(op(x));pb.push(x)});LS.set('queue',queue);
+   const out=[...rb.map(x=>pb.find(p=>p.id===x.id)||x),...pb.filter(x=>!rid.has(x.id))];const s2={};out.forEach(x=>s2[x.id]=1);LS.set(syKey,s2);LS.set(lsKey,out);return out};
+  if(Array.isArray(r.buys)&&Array.isArray(r.wants)){tblOld=false;
+   buys=merge(r.buys,buys,'buys','bsynced','buy','buydel',x=>({id:String(x.id),who:String(x.who),src:String(x.src||''),item:String(x.item),kind:KD.includes(String(x.kind))?String(x.kind):'g',qty:+x.qty||1,price:+x.price||0,pre:+x.pre||0,quote:+x.quote||0,shop:String(x.shop||''),pay:String(x.pay||''),tf:x.tf===true,stat:BST.includes(String(x.stat))?String(x.stat):'待買',paid:x.paid===true,note:String(x.note||''),ts:String(x.ts||'')}),buyOp);
+   wants=merge(r.wants,wants,'wants','wsynced','want','wantdel',x=>({id:String(x.id),item:String(x.item),forWho:String(x.forWho||'自己'),ch:String(x.ch||''),kind:x.kind==='f'?'f':'g',qty:+x.qty||1,price:+x.price||0,pre:+x.pre||0,pay:String(x.pay||''),done:x.done===true,note:String(x.note||''),ts:String(x.ts||'')}),wantOp);}
+  else tblOld=true;
+  const okMsg=t=>tblOld?`⚠️ 試算表的 Apps Script 還是舊版，${t}先存在這台手機。更新 Apps Script 並部署新版本後，就會自動存到試算表。`:`✅ ${t}已存到 Google 試算表。`;
+  $('#buyst').textContent=okMsg('代購');$('#wantst').textContent=okMsg('想買清單');
+  renderMoney();renderLists();renderYen();renderBuy();renderWant();
   setSt('✅ 已連上 Google 試算表，兩人看到的是同一份。');flush();
  }catch(e){setSt('⚠️ 目前連不上試算表，記帳先存在這台手機，有網路時會自動補存。請確認網址是「網頁應用程式」的 /exec 網址，存取權設為「所有人」。')}
 }
